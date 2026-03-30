@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.Views.MainPage"
+             Title="Losowanie ucznia">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Wybierz klasę" FontSize="16" FontAttributes="Bold" />
+
+            <Picker x:Name="ClassPicker"
+                    Title="-- wybierz klasę --"
+                    SelectedIndexChanged="ClassPicker_SelectedIndexChanged" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Nowa klasa" Clicked="OnNewClassClicked" />
+                <Button Grid.Column="1" Text="Edytuj klasę" Clicked="OnEditClassClicked" />
+                <Button Grid.Column="2" Text="Usuń klasę" Clicked="OnDeleteClassClicked" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,4" />
+
+            <Label Text="Losowanie" FontSize="16" FontAttributes="Bold" />
+
+            <Button Text="Losuj ucznia"
+                    Clicked="OnDrawClicked"
+                    HeightRequest="50" />
+
+            <VerticalStackLayout x:Name="ResultFrame" IsVisible="False" Spacing="4">
+                <Label Text="Wylosowany uczeń:" FontSize="12" TextColor="Gray" />
+                <Label x:Name="ResultLabel"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,4" />
+
+            <VerticalStackLayout x:Name="StudentListFrame" IsVisible="False" Spacing="8">
+                <Label x:Name="StudentListTitle" FontSize="16" FontAttributes="Bold" />
+
+                <CollectionView x:Name="StudentListView" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding FullName}" FontSize="14" Padding="4,4" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="EmptyLabel"
+                       Text="Brak uczniów. Dodaj uczniów przez edycję klasy."
+                       FontSize="13"
+                       TextColor="Gray"
+                       IsVisible="False"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
